@@ -250,6 +250,7 @@ Routine Description:
     d       -   value as signed decimal
     u       -   value as unsigned decimal
     f       -   value as floating point
+    b       -   value as boolean
     c       -   Unicode char
     t       -   EFI time structure
     g       -   Pointer to GUID
@@ -403,6 +404,10 @@ Returns:
                     VA_ARG(ps->args, double)
                     );
                 Item.Item.pw = Item.Scratch;
+                break;
+
+            case 'b':
+                Item.Item.pw = VA_ARG(ps->args, int) ? u"true" : u"false";
                 break;
 
             case 'g':
